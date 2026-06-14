@@ -10,19 +10,15 @@ class CommunityViewModel(
     private val communityService: CommunityService
 ) : ViewModel() {
 
-/*    init {
-        fetchCommunityMembers()
-    }*/
-
     internal fun fetchCommunityMembers() {
         viewModelScope.launch {
             val members = communityService.getCommunityMembers(1)
             when (members) {
                 is Either.Right -> {
-                    Log.d("iselin", "members is right")
+                    Log.d("iselin", "members is right. ${members.value}")
                 }
                 is Either.Left -> {
-                    Log.d("iselin", "members is left")
+                    Log.d("iselin", "members is left. ${members.value}")
                 }
             }
         }
