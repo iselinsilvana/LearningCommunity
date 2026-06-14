@@ -1,0 +1,50 @@
+package com.example.learningcommunity.ui.theme
+
+import com.example.learningcommunity.CommunityService
+import com.example.learningcommunity.CommunityViewModel
+import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.util.concurrent.TimeUnit
+
+fun provideLogging() : HttpLoggingInterceptor {
+    return HttpLoggingInterceptor().apply { setLevel(HttpLoggingInterceptor.Level.BASIC) }
+}
+
+fun provideHttpClient(logging: HttpLoggingInterceptor): OkHttpClient {
+    return OkHttpClient.Builder().apply {
+        addInterceptor(logging)
+        readTimeout(60, TimeUnit.SECONDS)
+        connectTimeout(60, TimeUnit.SECONDS)
+    }.build()
+}
+
+val networkJson = Json { ignoreUnknownKeys = true }
+
+fun provideRetrofit(
+    okHttpClient: OkHttpClient,
+): Retrofit {
+    return Retrofit.Builder()
+        .baseUrl("https://tandem2019.web.app/api/")
+        .client(okHttpClient)
+        .addConverterFactory(networkJson.asConverterFactory("application/json".toMediaType()))
+        .addCallAdapterFactory(EitherCallAdapterFactory.create())
+        .build()
+}
+
+fun provideCommunityService(retrofit: Retrofit): CommunityService =
+    retrofit.create(CommunityService::class.java)
+val communityModule = module {
+    viewModel { CommunityViewModel( communityService = get()) }
+
+    single { provideLogging() }
+    single { provideHttpClient(get()) }
+    single { provideRetrofit(get()) }
+    single { provideCommunityService(get()) }
+}
