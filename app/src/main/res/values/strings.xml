@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Learning Community</string>
+    <string name="intro"> I can help you learn English and Spanish.</string>
+    <string name="native_language">Native</string>
+    <string name="learns_language">Learns</string>
+    <string name="new_badge">New</string>
+    <string name="placeholder_icon_face_content_description">face icon</string>
 </resources>
