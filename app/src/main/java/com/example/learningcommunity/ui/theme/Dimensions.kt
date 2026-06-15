@@ -9,5 +9,6 @@ object Dimensions {
 
     val cornerRadius = 8.dp
 
-    val imageSize = 80.dp
+    val imageSize = 160.dp
+    val iconSize = 16.dp
 }

@@ -5,4 +5,6 @@
     <string name="learns_language">Learns</string>
     <string name="new_badge">New</string>
     <string name="placeholder_icon_face_content_description">face icon</string>
+    <string name="thumbs_up_outlined_content_description">Thumbs up outline</string>
+    <string name="thumbs_up_filled_content_description">Thumbs up filled</string>
 </resources>

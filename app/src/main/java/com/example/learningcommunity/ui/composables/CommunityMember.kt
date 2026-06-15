@@ -1,21 +1,35 @@
 package com.example.learningcommunity.ui.composables
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.learningcommunity.R
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
@@ -24,8 +38,9 @@ import com.example.learningcommunity.ui.theme.LearningCommunityTheme
 internal fun CommunityMember(modifier: Modifier = Modifier) {
     Row(
         modifier = Modifier
-            .padding(Dimensions.paddingMedium)
-            .background(Color.White),
+            .height(200.dp)
+            .background(Color.White)
+            .padding(Dimensions.paddingMedium),
         horizontalArrangement = Arrangement.spacedBy(Dimensions.paddingSmall)
     ) {
         // image placeholder
@@ -33,14 +48,103 @@ internal fun CommunityMember(modifier: Modifier = Modifier) {
             painter = painterResource(R.drawable.face_24),
             contentDescription = stringResource(R.string.placeholder_icon_face_content_description),
             modifier = Modifier
-                .size(Dimensions.imageSize)
+                .fillMaxHeight()
+                .aspectRatio(ratio = 1f, matchHeightConstraintsFirst = true)
                 .clip(RoundedCornerShape(Dimensions.cornerRadius))
                 .background(color = Color.Green)
         )
         // Infosection
-        Column() {
-            Text("Iselin")
+        Column(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            // first row
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = Dimensions.paddingSmall),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                // name of member
+                Text("Iselin", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                // nr of connections, a badge if new
+                Connections(0)
+            }
+            // second row
+            Text(text = stringResource(R.string.intro), fontSize = 16.sp, color = Color.DarkGray)
+            Spacer(modifier = Modifier.weight(1f))
+            // third row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+
+                val languageString = "en"
+                LanguageSection(label = R.string.native_language, language = languageString)
+                val languageString2 = "ru"
+                LanguageSection(R.string.learns_language, language = languageString2)
+                ThumbsUp(
+                    modifier = Modifier
+                        .size(Dimensions.iconSize)
+                        .align(Alignment.CenterVertically),
+                    activated = true
+                )
+            }
+
         }
+    }
+}
+
+@Composable
+private fun Connections(amount: Int) {
+    if (amount > 0) {
+        Text("3", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    } else {
+        Text(
+            text = stringResource(R.string.new_badge).uppercase(),
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            modifier = Modifier
+                .background(color = Color.Blue, shape = CircleShape)
+                .padding(horizontal = Dimensions.paddingSmall)
+        )
+    }
+}
+
+@Composable
+private fun LanguageSection(
+    @StringRes label: Int,
+    language: String
+) {
+    val nativeString = stringResource(label).uppercase()
+    val combinedString = buildAnnotatedString {
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+            append("$nativeString ")
+        }
+        withStyle(style = SpanStyle(color = Color.Gray)) {
+            append(language.uppercase())
+        }
+    }
+    Text(combinedString, fontSize = 12.sp)
+}
+
+@Composable
+private fun ThumbsUp(
+    modifier: Modifier = Modifier,
+    activated: Boolean
+) {
+    if (activated) {
+        Icon(
+            painter = painterResource(R.drawable.thumb_up_filled_24dp),
+            contentDescription = stringResource(R.string.thumbs_up_filled_content_description),
+            modifier = modifier,
+            tint = Color.Blue
+        )
+    } else {
+        Icon(
+            painter = painterResource(R.drawable.thumb_up_empty_24dp),
+            contentDescription = stringResource(R.string.thumbs_up_outlined_content_description),
+            modifier = modifier,
+            tint = Color.Gray
+        )
     }
 }
 
