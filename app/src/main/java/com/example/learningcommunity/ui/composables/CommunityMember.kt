@@ -21,8 +21,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -30,10 +34,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bumptech.glide.request.RequestOptions
 import com.example.learningcommunity.R
 import com.example.learningcommunity.models.CommunityMemberResult
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
+import com.skydoves.landscapist.glide.GlideImage
 
 @Composable
 internal fun CommunityMember(
@@ -47,15 +53,23 @@ internal fun CommunityMember(
             .padding(Dimensions.paddingMedium),
         horizontalArrangement = Arrangement.spacedBy(Dimensions.paddingSmall)
     ) {
-        // image placeholder
-        Icon(
-            painter = painterResource(R.drawable.face_24),
-            contentDescription = stringResource(R.string.placeholder_icon_face_content_description),
+        // image
+        val requestSize =
+            with(LocalDensity.current) { Dimensions.imageSize.toPx().toInt() }
+        GlideImage(
             modifier = Modifier
                 .fillMaxHeight()
                 .aspectRatio(ratio = 1f, matchHeightConstraintsFirst = true)
                 .clip(RoundedCornerShape(Dimensions.cornerRadius))
-                .background(color = Color.Green)
+                .background(color = Color.Blue),
+            imageModel = communityMember.pictureUrl,
+            requestOptions = {
+                RequestOptions().override(requestSize)
+            },
+            placeHolder = rememberVectorPainter(ImageVector.vectorResource(R.drawable.face_24)),
+            previewPlaceholder = R.drawable.face_24
+
+
         )
 
         // Infosection

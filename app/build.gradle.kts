@@ -60,6 +60,9 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.compose.lifecycle.viewmodel)
 
+    implementation(libs.glide)
+    implementation(libs.landscapist.glide)
+
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlin.serialization.converter)
     implementation(libs.kotlin.serialization)
