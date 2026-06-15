@@ -1,4 +1,4 @@
-package com.example.learningcommunity
+package com.example.learningcommunity.models
 
 import kotlinx.serialization.Serializable
 

@@ -1,6 +1,7 @@
 package com.example.learningcommunity
 
 import arrow.core.Either
+import com.example.learningcommunity.models.CommunityMembersResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 
