@@ -31,11 +31,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.learningcommunity.R
+import com.example.learningcommunity.models.CommunityMemberResult
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
 
 @Composable
-internal fun CommunityMember(modifier: Modifier = Modifier) {
+internal fun CommunityMember(
+    modifier: Modifier = Modifier,
+    communityMember: CommunityMemberResult
+) {
     Row(
         modifier = Modifier
             .height(200.dp)
@@ -53,49 +57,71 @@ internal fun CommunityMember(modifier: Modifier = Modifier) {
                 .clip(RoundedCornerShape(Dimensions.cornerRadius))
                 .background(color = Color.Green)
         )
+
         // Infosection
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
-            // first row
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = Dimensions.paddingSmall),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                // name of member
-                Text("Iselin", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                // nr of connections, a badge if new
-                Connections(0)
-            }
-            // second row
+            TitleRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = Dimensions.paddingSmall),
+                name = communityMember.firstName,
+                connections = communityMember.connections
+            )
+
             Text(text = stringResource(R.string.intro), fontSize = 16.sp, color = Color.DarkGray)
             Spacer(modifier = Modifier.weight(1f))
-            // third row
-            Row(
+
+            LanguageRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-
-                val languageString = "en"
-                LanguageSection(label = R.string.native_language, language = languageString)
-                val languageString2 = "ru"
-                LanguageSection(R.string.learns_language, language = languageString2)
-                ThumbsUp(
-                    modifier = Modifier
-                        .size(Dimensions.iconSize)
-                        .align(Alignment.CenterVertically),
-                    activated = true
-                )
-            }
-
+                native = communityMember.primaryNative,
+                learning = communityMember.primaryLearning,
+                savedConnection = communityMember.savedConnection
+            )
         }
+    }
+}
+
+@Composable
+private fun TitleRow(modifier: Modifier = Modifier, name: String, connections: Int) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        // name of member
+        Text(name, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        // nr of connections, a badge if new
+        Connections(connections)
+    }
+}
+
+@Composable
+private fun LanguageRow(
+    modifier: Modifier = Modifier,
+    native: String?,
+    learning: String?,
+    savedConnection: Boolean
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        LanguageSection(label = R.string.native_language, language = native.orEmpty())
+        LanguageSection(R.string.learns_language, language = learning.orEmpty())
+        ThumbsUp(
+            modifier = Modifier
+                .size(Dimensions.iconSize)
+                .align(Alignment.CenterVertically),
+            activated = savedConnection
+        )
     }
 }
 
 @Composable
 private fun Connections(amount: Int) {
     if (amount > 0) {
-        Text("3", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(amount.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold)
     } else {
         Text(
             text = stringResource(R.string.new_badge).uppercase(),
@@ -151,7 +177,16 @@ private fun ThumbsUp(
 @Composable
 @Preview(showBackground = true)
 fun CommunityMemberPreview() {
+    val communityMember = CommunityMemberResult(
+        id = 0,
+        firstName = "Iselin",
+        pictureUrl = null,
+        primaryNative = "no",
+        primaryLearning = "de",
+        connections = 0,
+        savedConnection = true
+    )
     LearningCommunityTheme {
-        CommunityMember()
+        CommunityMember(communityMember = communityMember)
     }
 }
