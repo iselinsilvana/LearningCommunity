@@ -59,6 +59,8 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.compose.lifecycle.viewmodel)
+    implementation(libs.paging.common)
+    implementation(libs.paging.compose)
 
     implementation(libs.glide)
     implementation(libs.landscapist.glide)

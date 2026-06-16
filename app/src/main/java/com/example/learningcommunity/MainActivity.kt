@@ -8,19 +8,17 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
-import com.example.learningcommunity.models.CommunityMemberResult
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemKey
 import com.example.learningcommunity.ui.composables.CommunityMember
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
@@ -35,7 +33,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LearningCommunityTheme {
-                val communityMembers: List<CommunityMemberResult> by viewModel.communityMembers.collectAsState()
+                val communityMemberFlow =
+                    viewModel.communityMembersPagingFlow.collectAsLazyPagingItems()
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
@@ -51,15 +50,16 @@ class MainActivity : ComponentActivity() {
                             .consumeWindowInsets(innerPadding),
                         state = rememberLazyListState()
                     ) {
-                        itemsIndexed(
-                            items = communityMembers,
-                            key = { _, communityMember: CommunityMemberResult -> communityMember.uniqueId },
-                            itemContent = { index: Int, communityMember: CommunityMemberResult ->
+                        items(
+                            count = communityMemberFlow.itemCount,
+                            key = communityMemberFlow.itemKey { it.id }
+                        ) { index ->
+                            val communityMember = communityMemberFlow[index]
+                            if (communityMember != null) {
                                 CommunityMember(communityMember = communityMember)
-                                if (index != communityMembers.lastIndex) {
-                                    HorizontalDivider()
-                                }
-                            })
+                                HorizontalDivider()
+                            }
+                        }
                     }
                 }
             }
