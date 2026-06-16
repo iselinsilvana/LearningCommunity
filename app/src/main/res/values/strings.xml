@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Learning Community</string>
+    <string name="app_bar_title">Community</string>
     <string name="intro"> I can help you learn English and Spanish.</string>
     <string name="native_language">Native</string>
     <string name="learns_language">Learns</string>

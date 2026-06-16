@@ -1,10 +1,11 @@
 package com.example.learningcommunity.models
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class CommunityMembersResponse(
-    val response: List<CommunityMember>
+    @SerialName("response") val memberList: List<CommunityMember>
 )
 
 @Serializable

@@ -11,4 +11,6 @@ object Dimensions {
 
     val imageSize = 160.dp
     val iconSize = 16.dp
+
+    val elevation = 2.dp
 }
