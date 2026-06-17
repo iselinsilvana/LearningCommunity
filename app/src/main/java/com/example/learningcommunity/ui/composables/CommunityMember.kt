@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -48,8 +49,8 @@ internal fun CommunityMember(
 ) {
     Row(
         modifier = Modifier
-            .height(200.dp)
-            .background(Color.White)
+            .height(150.dp)
+            .background(color = MaterialTheme.colorScheme.background)
             .padding(Dimensions.paddingMedium),
         horizontalArrangement = Arrangement.spacedBy(Dimensions.paddingSmall)
     ) {
@@ -61,7 +62,7 @@ internal fun CommunityMember(
                 .fillMaxHeight()
                 .aspectRatio(ratio = 1f, matchHeightConstraintsFirst = true)
                 .clip(RoundedCornerShape(Dimensions.cornerRadius))
-                .background(color = Color.Blue),
+                .background(color = MaterialTheme.colorScheme.primary),
             imageModel = communityMember.pictureUrl,
             requestOptions = {
                 RequestOptions().override(requestSize)
@@ -84,7 +85,7 @@ internal fun CommunityMember(
                 connections = communityMember.connections
             )
 
-            Text(text = stringResource(R.string.intro), fontSize = 16.sp, color = Color.DarkGray)
+            Text(text = stringResource(R.string.intro), style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.weight(1f))
 
             LanguageRow(
@@ -101,10 +102,11 @@ internal fun CommunityMember(
 private fun TitleRow(modifier: Modifier = Modifier, name: String, connections: Int) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         // name of member
-        Text(name, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
         // nr of connections, a badge if new
         Connections(connections)
     }
@@ -135,15 +137,15 @@ private fun LanguageRow(
 @Composable
 private fun Connections(amount: Int) {
     if (amount > 0) {
-        Text(amount.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(amount.toString(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
     } else {
         Text(
             text = stringResource(R.string.new_badge).uppercase(),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
-                .background(color = Color.Blue, shape = CircleShape)
+                .background(color = MaterialTheme.colorScheme.primary, shape = CircleShape)
                 .padding(horizontal = Dimensions.paddingSmall)
         )
     }
@@ -163,7 +165,7 @@ private fun LanguageSection(
             append(language.uppercase())
         }
     }
-    Text(combinedString, fontSize = 12.sp)
+    Text(combinedString, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -176,7 +178,7 @@ private fun ThumbsUp(
             painter = painterResource(R.drawable.thumb_up_filled_24dp),
             contentDescription = stringResource(R.string.thumbs_up_filled_content_description),
             modifier = modifier,
-            tint = Color.Blue
+            tint = MaterialTheme.colorScheme.primary
         )
     } else {
         Icon(
