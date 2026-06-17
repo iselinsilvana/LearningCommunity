@@ -2,12 +2,15 @@ package com.example.learningcommunity.ui.theme
 
 import com.example.learningcommunity.CommunityService
 import com.example.learningcommunity.CommunityViewModel
+import com.example.learningcommunity.models.CommunityMemberDAO
+import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.bind
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -47,4 +50,12 @@ val communityModule = module {
     single { provideHttpClient(get()) }
     single { provideRetrofit(get()) }
     single { provideCommunityService(get()) }
+
+    factory {
+        get<LearningCommunityDatabase>().communityMemberDao()
+    } bind CommunityMemberDAO::class
+
+    single {
+        LearningCommunityDatabase.createDatabase(get())
+    } bind LearningCommunityDatabase::class
 }

@@ -14,7 +14,7 @@ data class CommunityMember(
     val topic: String?,
     val firstName: String?,
     val pictureUrl: String?,
-    val natives: List<String?>,
-    val learns: List<String?>,
+    val natives: List<String>,
+    val learns: List<String>,
     val referenceCnt: Int?
 )

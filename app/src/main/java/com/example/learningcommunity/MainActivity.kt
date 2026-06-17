@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         items(
                             count = communityMemberFlow.itemCount,
-                            key = communityMemberFlow.itemKey { it.id }
+                            key = communityMemberFlow.itemKey { it.uniqueId }
                         ) { index ->
                             val communityMember = communityMemberFlow[index]
                             if (communityMember != null) {

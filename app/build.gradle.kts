@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.ksp)
     kotlin("plugin.serialization") version "2.3.21"
 }
 
@@ -62,6 +63,12 @@ dependencies {
     implementation(libs.paging.common)
     implementation(libs.paging.compose)
 
+    ksp(libs.room.ksp)
+    implementation(libs.room)
+    implementation(libs.room.ktx)
+    implementation(libs.room.paging)
+
+    ksp(libs.glide.ksp)
     implementation(libs.glide)
     implementation(libs.landscapist.glide)
 
