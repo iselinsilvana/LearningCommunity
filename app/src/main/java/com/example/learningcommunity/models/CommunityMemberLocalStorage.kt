@@ -17,17 +17,15 @@ import androidx.room.TypeConverters
 
 @Entity(tableName = "community_members")
 data class CommunityMemberEntity(
-    @PrimaryKey(autoGenerate = true) val uniqueId: Long,
-    @ColumnInfo(name = "external_id") val id: Int,
+    @PrimaryKey val id: Int,
     @ColumnInfo(name = "first_name") val firstName: String?,
     @ColumnInfo(name = "picture_url") val pictureUrl: String?,
     val natives: List<String>,
     val learns: List<String>,
-    val referenceCnt: Int?,
-    @ColumnInfo(name = "saved_connection") val savedConnection: Boolean = false
+    val referenceCnt: Int?
 )
 
-class Converters{
+class Converters {
     @TypeConverter
     fun fromListOfStrings(list: List<String>?): String? {
         return list?.joinToString(",")
@@ -52,12 +50,19 @@ interface CommunityMemberDAO {
 
     @Query("DELETE FROM community_members")
     fun clearAll()
+
+    @Query(
+        "SELECT * FROM community_members " +
+        "LEFT JOIN connection_ids ON connection_ids.id = community_members.id"
+    )
+    fun getAllMembersAndConnectionStatus(): List<CommunityMemberEntity>
 }
 
-@Database(entities = [CommunityMemberEntity::class], version = 1)
+@Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class], version = 2)
 @TypeConverters(Converters::class)
 abstract class LearningCommunityDatabase() : RoomDatabase() {
     abstract fun communityMemberDao(): CommunityMemberDAO
+    abstract fun connectionIdDao(): ConnectionIdDAO
 
     companion object {
         fun createDatabase(applicationContext: Context): LearningCommunityDatabase {
