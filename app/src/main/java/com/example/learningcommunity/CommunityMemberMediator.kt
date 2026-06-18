@@ -6,7 +6,7 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room.withTransaction
 import arrow.core.Either
-import com.example.learningcommunity.models.CommunityMember
+import com.example.learningcommunity.models.CommunityMemberWithConnectionStatus
 import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.example.learningcommunity.models.RemoteKeyEntity
 import com.example.learningcommunity.models.toEntity
@@ -17,29 +17,34 @@ private const val elementsInNetworkResponse = 20
 
 @OptIn(ExperimentalPagingApi::class)
 class CommunityMemberMediator(
-    private val lastMemberId: Int,
+    private val lastMemberId: Int?,
     private val database: LearningCommunityDatabase,
     private val networkService: CommunityService
-) : RemoteMediator<Int, CommunityMember>() {
+) : RemoteMediator<Int, CommunityMemberWithConnectionStatus>() {
     val communityMemberDao = database.communityMemberDao()
     val remoteKeyDao = database.remoteKeyDao()
 
     override suspend fun load(
         loadType: LoadType,
-        state: PagingState<Int, CommunityMember>
+        state: PagingState<Int, CommunityMemberWithConnectionStatus>
     ): MediatorResult {
         return try {
             val loadKey = when (loadType) {
                 LoadType.REFRESH -> null
                 LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true)
                 LoadType.APPEND -> {
-                    val remoteKey = database.withTransaction {
-                        remoteKeyDao.remoteKeyByMemberId(id = lastMemberId)
+                    // if last member seen is null, we need to start at the beginning
+                    lastMemberId?.let {
+                        val remoteKey = database.withTransaction {
+                            remoteKeyDao.remoteKeyByMemberId(id = it)
+                        }
+
+                        // if remote key of the last seen item is null, we reached the end of the list
+                        remoteKey.nextKey
+                            ?: return MediatorResult.Success(
+                                endOfPaginationReached = true
+                            )
                     }
-                    remoteKey.nextKey
-                        ?: return MediatorResult.Success(
-                            endOfPaginationReached = true
-                        )
                 }
             }
 

@@ -33,7 +33,7 @@ data class CommunityMemberWithConnectionStatus(
     val natives: List<String>,
     val learns: List<String>,
     val referenceCnt: Int?,
-    val connection: Boolean
+    val isConnected: Boolean,
 )
 
 class Converters {
@@ -71,15 +71,16 @@ interface CommunityMemberDAO {
     @Query("DELETE FROM community_members")
     fun clearAll()
 
-    @Query(
-        "SELECT * FROM community_members " +
-        "LEFT JOIN connection_ids ON connection_ids.id = community_members.id"
-    )
-    //fun getAllMembersAndConnectionStatus(): List<CommunityMemberEntity>
+    @Query("""
+      SELECT community_members.*,
+             (connection_ids.id IS NOT NULL) AS isConnected
+      FROM community_members
+      LEFT JOIN connection_ids ON connection_ids.id = community_members.id
+  """)
     fun getMembersWithConnectionStatus(): PagingSource<Int, CommunityMemberWithConnectionStatus>
 }
 
-@Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class], version = 2)
+@Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class, RemoteKeyEntity::class], version = 2)
 @TypeConverters(Converters::class)
 abstract class LearningCommunityDatabase() : RoomDatabase() {
     abstract fun communityMemberDao(): CommunityMemberDAO

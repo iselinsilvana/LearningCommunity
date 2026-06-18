@@ -3,7 +3,9 @@ package com.example.learningcommunity.ui.theme
 import com.example.learningcommunity.CommunityService
 import com.example.learningcommunity.CommunityViewModel
 import com.example.learningcommunity.models.CommunityMemberDAO
+import com.example.learningcommunity.models.ConnectionIdDAO
 import com.example.learningcommunity.models.LearningCommunityDatabase
+import com.example.learningcommunity.models.RemoteKeyDAO
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -44,7 +46,7 @@ fun provideRetrofit(
 fun provideCommunityService(retrofit: Retrofit): CommunityService =
     retrofit.create(CommunityService::class.java)
 val communityModule = module {
-    viewModel { CommunityViewModel( communityService = get()) }
+    viewModel { CommunityViewModel( communityService = get(), communityDatabase = get()) }
 
     single { provideLogging() }
     single { provideHttpClient(get()) }
@@ -54,6 +56,12 @@ val communityModule = module {
     factory {
         get<LearningCommunityDatabase>().communityMemberDao()
     } bind CommunityMemberDAO::class
+    factory {
+        get<LearningCommunityDatabase>().connectionIdDao()
+    } bind ConnectionIdDAO::class
+    factory {
+        get<LearningCommunityDatabase>().remoteKeyDao()
+    } bind RemoteKeyDAO::class
 
     single {
         LearningCommunityDatabase.createDatabase(get())

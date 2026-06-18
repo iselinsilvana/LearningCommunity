@@ -4,10 +4,11 @@ import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
 import androidx.room.Query
 
 @Entity(tableName = "remote_keys")
-data class RemoteKeyEntity(val memberId: Int, val nextKey: Int?)
+data class RemoteKeyEntity(@PrimaryKey val memberId: Int, val nextKey: Int?)
 
 @Dao
 interface RemoteKeyDAO {

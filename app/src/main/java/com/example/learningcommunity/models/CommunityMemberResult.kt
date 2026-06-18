@@ -13,14 +13,15 @@ class CommunityMemberResult(
     val savedConnection: Boolean = false
 )
 
-internal fun CommunityMember.toCommunityMemberResult(): CommunityMemberResult =
+internal fun CommunityMemberWithConnectionStatus.toCommunityMemberResult(): CommunityMemberResult =
     CommunityMemberResult(
         id = this.id,
         firstName = this.firstName ?: "Nemo",
         pictureUrl = this.pictureUrl,
         primaryNative = this.natives.firstOrNull(),
         primaryLearning = this.learns.firstOrNull(),
-        connections = this.referenceCnt ?: 0
+        connections = this.referenceCnt ?: 0,
+        savedConnection = this.isConnected
     )
 
 private fun generateRandomId(): String {
