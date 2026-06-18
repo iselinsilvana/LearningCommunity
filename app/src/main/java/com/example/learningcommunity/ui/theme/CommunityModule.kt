@@ -2,7 +2,7 @@ package com.example.learningcommunity.ui.theme
 
 import com.example.learningcommunity.CommunityService
 import com.example.learningcommunity.CommunityViewModel
-import com.example.learningcommunity.models.CommunityMemberDAO
+import com.example.learningcommunity.models.ConnectionIdDAO
 import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
@@ -52,8 +52,8 @@ val communityModule = module {
     single { provideCommunityService(get()) }
 
     factory {
-        get<LearningCommunityDatabase>().communityMemberDao()
-    } bind CommunityMemberDAO::class
+        get<LearningCommunityDatabase>().connectionIdDao()
+    } bind ConnectionIdDAO::class
 
     single {
         LearningCommunityDatabase.createDatabase(get())
