@@ -1,6 +1,7 @@
 package com.example.learningcommunity.models
 
 import android.content.Context
+import androidx.paging.PagingSource
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
@@ -25,6 +26,16 @@ data class CommunityMemberEntity(
     val referenceCnt: Int?
 )
 
+data class CommunityMemberWithConnectionStatus(
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "first_name") val firstName: String?,
+    @ColumnInfo(name = "picture_url") val pictureUrl: String?,
+    val natives: List<String>,
+    val learns: List<String>,
+    val referenceCnt: Int?,
+    val connection: Boolean
+)
+
 class Converters {
     @TypeConverter
     fun fromListOfStrings(list: List<String>?): String? {
@@ -37,13 +48,22 @@ class Converters {
     }
 }
 
+fun CommunityMember.toEntity() = CommunityMemberEntity(
+    id = this.id,
+    firstName = this.firstName,
+    pictureUrl = this.pictureUrl,
+    natives = this.natives,
+    learns = this.learns,
+    referenceCnt = this.referenceCnt
+)
+
 @Dao
 interface CommunityMemberDAO {
     @Query("SELECT * FROM community_members")
     fun getAll(): List<CommunityMemberEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAll(vararg communityMemberEntities: CommunityMemberEntity)
+    fun insertAll(communityMemberEntities: List<CommunityMemberEntity>)
 
     @Delete
     fun delete(communityMemberEntity: CommunityMemberEntity)
@@ -55,7 +75,8 @@ interface CommunityMemberDAO {
         "SELECT * FROM community_members " +
         "LEFT JOIN connection_ids ON connection_ids.id = community_members.id"
     )
-    fun getAllMembersAndConnectionStatus(): List<CommunityMemberEntity>
+    //fun getAllMembersAndConnectionStatus(): List<CommunityMemberEntity>
+    fun getMembersWithConnectionStatus(): PagingSource<Int, CommunityMemberWithConnectionStatus>
 }
 
 @Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class], version = 2)
@@ -63,6 +84,7 @@ interface CommunityMemberDAO {
 abstract class LearningCommunityDatabase() : RoomDatabase() {
     abstract fun communityMemberDao(): CommunityMemberDAO
     abstract fun connectionIdDao(): ConnectionIdDAO
+    abstract fun remoteKeyDao(): RemoteKeyDAO
 
     companion object {
         fun createDatabase(applicationContext: Context): LearningCommunityDatabase {
