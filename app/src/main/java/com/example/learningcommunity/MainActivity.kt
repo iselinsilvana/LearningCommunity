@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
                         ) { index ->
                             val communityMember = communityMemberFlow[index]
                             if (communityMember != null) {
-                                CommunityMember(communityMember = communityMember)
+                                CommunityMember(communityMember = communityMember, setConnectionStatus = viewModel::setConnection)
                                 HorizontalDivider()
                             }
                         }

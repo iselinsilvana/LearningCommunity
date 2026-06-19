@@ -2,6 +2,7 @@ package com.example.learningcommunity.ui.composables
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,7 +48,8 @@ import com.skydoves.landscapist.glide.GlideImage
 @Composable
 internal fun CommunityMember(
     modifier: Modifier = Modifier,
-    communityMember: CommunityMemberResult
+    communityMember: CommunityMemberResult,
+    setConnectionStatus: (userId: Int, isConnected: Boolean) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -92,7 +96,8 @@ internal fun CommunityMember(
                 modifier = Modifier.fillMaxWidth(),
                 native = communityMember.primaryNative,
                 learning = communityMember.primaryLearning,
-                savedConnection = communityMember.savedConnection
+                savedConnection = communityMember.savedConnection,
+                setConnectionStatus = { newStatus: Boolean ->setConnectionStatus(communityMember.id, newStatus) }
             )
         }
     }
@@ -117,7 +122,8 @@ private fun LanguageRow(
     modifier: Modifier = Modifier,
     native: String?,
     learning: String?,
-    savedConnection: Boolean
+    savedConnection: Boolean,
+    setConnectionStatus: (isConnected: Boolean) -> Unit
 ) {
     Row(
         modifier = modifier,
@@ -128,7 +134,10 @@ private fun LanguageRow(
         ThumbsUp(
             modifier = Modifier
                 .size(Dimensions.iconSize)
-                .align(Alignment.CenterVertically),
+                .align(Alignment.CenterVertically)
+                .clickable {
+                    setConnectionStatus(!savedConnection)
+                },
             activated = savedConnection
         )
     }
@@ -193,16 +202,18 @@ private fun ThumbsUp(
 @Composable
 @Preview(showBackground = true)
 fun CommunityMemberPreview() {
+    val isSavedConnection = remember { mutableStateOf(false) }
+    val userId = 0
     val communityMember = CommunityMemberResult(
-        id = 0,
+        id = userId,
         firstName = "Iselin",
         pictureUrl = null,
         primaryNative = "no",
         primaryLearning = "de",
         connections = 0,
-        savedConnection = true
+        savedConnection = isSavedConnection.value
     )
     LearningCommunityTheme {
-        CommunityMember(communityMember = communityMember)
+        CommunityMember(communityMember = communityMember, setConnectionStatus = {userId, isConnected -> isSavedConnection.value = isConnected})
     }
 }

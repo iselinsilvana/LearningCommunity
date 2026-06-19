@@ -6,6 +6,7 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import androidx.paging.cachedIn
 import androidx.paging.map
 import com.example.learningcommunity.models.CommunityMemberResult
@@ -36,5 +37,17 @@ class CommunityViewModel(
             communityMemberDao.getMembersWithConnectionStatus()
         }
     ).flow.map { pagingData -> pagingData.map { it.toCommunityMemberResult() } }.cachedIn(viewModelScope)
+
+    fun setConnection(userId: Int, newConnectionStatus: Boolean) {
+        viewModelScope.launch {
+            communityDatabase.withTransaction {
+                if (newConnectionStatus) {
+                    communityDatabase.connectionIdDao().insert(ConnectionIdEntity(userId))
+                } else {
+                    communityDatabase.connectionIdDao().delete(ConnectionIdEntity(userId))
+                }
+            }
+        }
+    }
 
 }
