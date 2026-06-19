@@ -6,30 +6,30 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import androidx.paging.PagingSource
 import androidx.paging.cachedIn
 import androidx.paging.map
+import androidx.room.withTransaction
 import com.example.learningcommunity.models.CommunityMemberResult
-import com.example.learningcommunity.models.CommunityMemberWithConnectionStatus
+import com.example.learningcommunity.models.ConnectionIdEntity
 import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.example.learningcommunity.models.toCommunityMemberResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class CommunityViewModel(
     communityService: CommunityService,
-    communityDatabase: LearningCommunityDatabase
+    private val communityDatabase: LearningCommunityDatabase
 ) : ViewModel() {
 
     val communityMemberDao = communityDatabase.communityMemberDao()
     @OptIn(ExperimentalPagingApi::class)
-    val communityMembersPagingFlow: Flow<PagingData<CommunityMemberResult>> = Pager<Int, CommunityMemberWithConnectionStatus>(
+    val communityMembersPagingFlow: Flow<PagingData<CommunityMemberResult>> = Pager(
         config = PagingConfig(
             pageSize = 20,
             enablePlaceholders = false
         ),
         remoteMediator = CommunityMemberMediator(
-            lastMemberId = null,
             database = communityDatabase,
             networkService = communityService
         ),

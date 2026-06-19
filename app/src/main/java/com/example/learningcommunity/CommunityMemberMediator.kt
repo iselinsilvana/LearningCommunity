@@ -17,7 +17,6 @@ private const val elementsInNetworkResponse = 20
 
 @OptIn(ExperimentalPagingApi::class)
 class CommunityMemberMediator(
-    private val lastMemberId: Int?,
     private val database: LearningCommunityDatabase,
     private val networkService: CommunityService
 ) : RemoteMediator<Int, CommunityMemberWithConnectionStatus>() {
@@ -34,9 +33,9 @@ class CommunityMemberMediator(
                 LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true)
                 LoadType.APPEND -> {
                     // if last member seen is null, we need to start at the beginning
-                    lastMemberId?.let {
+                    state.lastItemOrNull()?.let {
                         val remoteKey = database.withTransaction {
-                            remoteKeyDao.remoteKeyByMemberId(id = it)
+                            remoteKeyDao.remoteKeyByMemberId(id = it.id)
                         }
 
                         // if remote key of the last seen item is null, we reached the end of the list
@@ -94,7 +93,7 @@ class CommunityMemberMediator(
                         val entities = response.value.memberList.map { it.toEntity() }
                         communityMemberDao.insertAll(entities)
 
-                        MediatorResult.Success(endOfPaginationReached = hasNextPage)
+                        MediatorResult.Success(endOfPaginationReached = !hasNextPage)
                     }
                 }
             }
