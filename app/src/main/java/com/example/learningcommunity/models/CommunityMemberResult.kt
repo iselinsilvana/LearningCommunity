@@ -1,10 +1,7 @@
 package com.example.learningcommunity.models
 
-import java.util.UUID
-
 class CommunityMemberResult(
     val id: Int,
-    val uniqueId: String = generateRandomId(),
     val firstName: String,
     val pictureUrl: String?,
     val primaryNative: String?,
@@ -23,7 +20,3 @@ internal fun CommunityMemberWithConnectionStatus.toCommunityMemberResult(): Comm
         connections = this.referenceCnt ?: 0,
         savedConnection = this.isConnected
     )
-
-private fun generateRandomId(): String {
-    return UUID.randomUUID().toString()
-}
