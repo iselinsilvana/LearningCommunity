@@ -14,7 +14,9 @@ import com.example.learningcommunity.models.ConnectionIdEntity
 import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.example.learningcommunity.models.toCommunityMemberResult
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class CommunityViewModel(
@@ -23,6 +25,8 @@ class CommunityViewModel(
 ) : ViewModel() {
 
     val communityMemberDao = communityDatabase.communityMemberDao()
+    val connectionDao = communityDatabase.connectionIdDao()
+
     @OptIn(ExperimentalPagingApi::class)
     val communityMembersPagingFlow: Flow<PagingData<CommunityMemberResult>> = Pager(
         config = PagingConfig(
@@ -34,9 +38,18 @@ class CommunityViewModel(
             networkService = communityService
         ),
         pagingSourceFactory = {
-            communityMemberDao.getMembersWithConnectionStatus()
+            communityMemberDao.getMembers()
         }
-    ).flow.map { pagingData -> pagingData.map { it.toCommunityMemberResult() } }.cachedIn(viewModelScope)
+    ).flow.map { pagingData -> pagingData.map { it.toCommunityMemberResult() } }
+        .cachedIn(viewModelScope)
+
+    val connectionIdsFlow = connectionDao.getConnectionIds().map {
+        it.toSet()
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(),
+        initialValue = emptySet()
+    )
 
     fun setConnection(userId: Int, newConnectionStatus: Boolean) {
         viewModelScope.launch {

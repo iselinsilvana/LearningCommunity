@@ -7,10 +7,9 @@ class CommunityMemberResult(
     val primaryNative: String?,
     val primaryLearning: String?,
     val connections: Int,
-    val savedConnection: Boolean = false
 )
 
-internal fun CommunityMemberWithConnectionStatus.toCommunityMemberResult(): CommunityMemberResult =
+internal fun CommunityMemberEntity.toCommunityMemberResult(): CommunityMemberResult =
     CommunityMemberResult(
         id = this.id,
         firstName = this.firstName ?: "Nemo",
@@ -18,5 +17,4 @@ internal fun CommunityMemberWithConnectionStatus.toCommunityMemberResult(): Comm
         primaryNative = this.natives.firstOrNull(),
         primaryLearning = this.learns.firstOrNull(),
         connections = this.referenceCnt ?: 0,
-        savedConnection = this.isConnected
     )

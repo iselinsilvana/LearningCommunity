@@ -60,7 +60,7 @@ fun CommunityMember.toEntity() = CommunityMemberEntity(
 @Dao
 interface CommunityMemberDAO {
     @Query("SELECT * FROM community_members")
-    fun getAll(): List<CommunityMemberEntity>
+    fun getMembers(): PagingSource<Int, CommunityMemberEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(communityMemberEntities: List<CommunityMemberEntity>)
@@ -70,14 +70,6 @@ interface CommunityMemberDAO {
 
     @Query("DELETE FROM community_members")
     fun clearAll()
-
-    @Query("""
-      SELECT community_members.*,
-             (connection_ids.id IS NOT NULL) AS isConnected
-      FROM community_members
-      LEFT JOIN connection_ids ON connection_ids.id = community_members.id
-  """)
-    fun getMembersWithConnectionStatus(): PagingSource<Int, CommunityMemberWithConnectionStatus>
 }
 
 @Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class, RemoteKeyEntity::class], version = 2)

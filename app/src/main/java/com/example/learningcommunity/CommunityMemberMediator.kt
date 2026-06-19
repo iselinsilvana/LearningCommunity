@@ -6,7 +6,7 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room.withTransaction
 import arrow.core.Either
-import com.example.learningcommunity.models.CommunityMemberWithConnectionStatus
+import com.example.learningcommunity.models.CommunityMemberEntity
 import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.example.learningcommunity.models.RemoteKeyEntity
 import com.example.learningcommunity.models.toEntity
@@ -19,13 +19,13 @@ private const val elementsInNetworkResponse = 20
 class CommunityMemberMediator(
     private val database: LearningCommunityDatabase,
     private val networkService: CommunityService
-) : RemoteMediator<Int, CommunityMemberWithConnectionStatus>() {
+) : RemoteMediator<Int, CommunityMemberEntity>() {
     val communityMemberDao = database.communityMemberDao()
     val remoteKeyDao = database.remoteKeyDao()
 
     override suspend fun load(
         loadType: LoadType,
-        state: PagingState<Int, CommunityMemberWithConnectionStatus>
+        state: PagingState<Int, CommunityMemberEntity>
     ): MediatorResult {
         return try {
             val loadKey = when (loadType) {

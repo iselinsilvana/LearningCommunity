@@ -7,6 +7,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "connection_ids")
 data class ConnectionIdEntity(
@@ -17,6 +18,9 @@ data class ConnectionIdEntity(
 interface ConnectionIdDAO {
     @Query("SELECT * FROM connection_ids")
     fun getAll(): List<ConnectionIdEntity>
+
+    @Query("SELECT id FROM connection_ids")
+    fun getConnectionIds(): Flow<List<Int>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(connectionIdEntity: ConnectionIdEntity)

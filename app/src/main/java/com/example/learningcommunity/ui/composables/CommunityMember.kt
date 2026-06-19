@@ -49,6 +49,7 @@ import com.skydoves.landscapist.glide.GlideImage
 internal fun CommunityMember(
     modifier: Modifier = Modifier,
     communityMember: CommunityMemberResult,
+    connections: Set<Int>,
     setConnectionStatus: (userId: Int, isConnected: Boolean) -> Unit
 ) {
     Row(
@@ -96,8 +97,13 @@ internal fun CommunityMember(
                 modifier = Modifier.fillMaxWidth(),
                 native = communityMember.primaryNative,
                 learning = communityMember.primaryLearning,
-                savedConnection = communityMember.savedConnection,
-                setConnectionStatus = { newStatus: Boolean ->setConnectionStatus(communityMember.id, newStatus) }
+                savedConnection = communityMember.id in connections,
+                setConnectionStatus = { newStatus: Boolean ->
+                    setConnectionStatus(
+                        communityMember.id,
+                        newStatus
+                    )
+                }
             )
         }
     }
@@ -146,7 +152,11 @@ private fun LanguageRow(
 @Composable
 private fun Connections(amount: Int) {
     if (amount > 0) {
-        Text(amount.toString(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        Text(
+            amount.toString(),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold
+        )
     } else {
         Text(
             text = stringResource(R.string.new_badge).uppercase(),
@@ -211,9 +221,11 @@ fun CommunityMemberPreview() {
         primaryNative = "no",
         primaryLearning = "de",
         connections = 0,
-        savedConnection = isSavedConnection.value
     )
     LearningCommunityTheme {
-        CommunityMember(communityMember = communityMember, setConnectionStatus = {userId, isConnected -> isSavedConnection.value = isConnected})
+        CommunityMember(
+            communityMember = communityMember,
+            connections = setOf(2, 3, 5),
+            setConnectionStatus = { userId, isConnected -> isSavedConnection.value = isConnected })
     }
 }
