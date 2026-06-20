@@ -1,15 +1,15 @@
-package com.example.learningcommunity.ui.theme
+package com.example.learningcommunity.di
 
 import androidx.room.Room
-import com.example.learningcommunity.CommunityMemberMediator
-import com.example.learningcommunity.CommunityMembersQueryHandler
-import com.example.learningcommunity.CommunityMembersQueryHandlerImpl
-import com.example.learningcommunity.CommunityService
-import com.example.learningcommunity.CommunityViewModel
-import com.example.learningcommunity.models.CommunityMemberDAO
-import com.example.learningcommunity.models.ConnectionIdDAO
+import com.example.learningcommunity.data.CommunityMemberMediator
+import com.example.learningcommunity.data.CommunityMembersQueryHandler
+import com.example.learningcommunity.data.CommunityMembersQueryHandlerImpl
+import com.example.learningcommunity.data.remote.CommunityService
+import com.example.learningcommunity.ui.CommunityViewModel
+import com.example.learningcommunity.data.local.CommunityMemberDAO
+import com.example.learningcommunity.data.local.ConnectionIdDAO
 import com.example.learningcommunity.models.LearningCommunityDatabase
-import com.example.learningcommunity.models.RemoteKeyDAO
+import com.example.learningcommunity.data.local.RemoteKeyDAO
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType

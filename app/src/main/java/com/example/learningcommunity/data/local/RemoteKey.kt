@@ -1,4 +1,4 @@
-package com.example.learningcommunity.models
+package com.example.learningcommunity.data.local
 
 import androidx.room.Dao
 import androidx.room.Entity

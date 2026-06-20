@@ -1,5 +1,7 @@
 package com.example.learningcommunity.models
 
+import com.example.learningcommunity.data.local.CommunityMemberEntity
+
 class CommunityMemberResult(
     val id: Int,
     val firstName: String,

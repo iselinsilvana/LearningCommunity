@@ -1,4 +1,4 @@
-package com.example.learningcommunity
+package com.example.learningcommunity.data
 
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.LoadType
@@ -6,12 +6,13 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room.withTransaction
 import arrow.core.Either
-import com.example.learningcommunity.models.CommunityMemberDAO
-import com.example.learningcommunity.models.CommunityMemberEntity
-import com.example.learningcommunity.models.LearningCommunityDatabase
-import com.example.learningcommunity.models.RemoteKeyDAO
-import com.example.learningcommunity.models.RemoteKeyEntity
-import com.example.learningcommunity.models.toEntity
+import com.example.learningcommunity.data.remote.CommunityService
+import com.example.learningcommunity.data.local.CommunityMemberDAO
+import com.example.learningcommunity.data.local.CommunityMemberEntity
+import com.example.learningcommunity.data.local.LearningCommunityDatabase
+import com.example.learningcommunity.data.local.RemoteKeyDAO
+import com.example.learningcommunity.data.local.RemoteKeyEntity
+import com.example.learningcommunity.data.local.toEntity
 import retrofit2.HttpException
 import java.io.IOException
 

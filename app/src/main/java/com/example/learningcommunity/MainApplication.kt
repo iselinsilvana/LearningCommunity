@@ -1,7 +1,7 @@
 package com.example.learningcommunity
 
 import android.app.Application
-import com.example.learningcommunity.ui.theme.communityModule
+import com.example.learningcommunity.di.communityModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin

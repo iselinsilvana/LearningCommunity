@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.example.learningcommunity.ui.CommunityViewModel
 import com.example.learningcommunity.ui.composables.CommunityMemberList
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme

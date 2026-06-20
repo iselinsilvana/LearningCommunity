@@ -1,18 +1,16 @@
-package com.example.learningcommunity.models
+package com.example.learningcommunity.data.local
 
 import androidx.paging.PagingSource
 import androidx.room.ColumnInfo
 import androidx.room.Dao
-import androidx.room.Database
 import androidx.room.Delete
 import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
-import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
-import androidx.room.TypeConverters
+import com.example.learningcommunity.data.remote.CommunityMember
 
 @Entity(tableName = "community_members")
 data class CommunityMemberEntity(
@@ -68,12 +66,4 @@ interface CommunityMemberDAO {
 
     @Query("DELETE FROM community_members")
     suspend fun clearAll()
-}
-
-@Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class, RemoteKeyEntity::class], version = 2)
-@TypeConverters(Converters::class)
-abstract class LearningCommunityDatabase() : RoomDatabase() {
-    abstract fun communityMemberDao(): CommunityMemberDAO
-    abstract fun connectionIdDao(): ConnectionIdDAO
-    abstract fun remoteKeyDao(): RemoteKeyDAO
 }

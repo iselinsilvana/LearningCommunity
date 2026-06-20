@@ -1,14 +1,14 @@
-package com.example.learningcommunity
+package com.example.learningcommunity.data
 
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import com.example.learningcommunity.models.CommunityMemberDAO
+import com.example.learningcommunity.data.local.CommunityMemberDAO
 import com.example.learningcommunity.models.CommunityMemberResult
-import com.example.learningcommunity.models.ConnectionIdDAO
-import com.example.learningcommunity.models.ConnectionIdEntity
+import com.example.learningcommunity.data.local.ConnectionIdDAO
+import com.example.learningcommunity.data.local.ConnectionIdEntity
 import com.example.learningcommunity.models.toCommunityMemberResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

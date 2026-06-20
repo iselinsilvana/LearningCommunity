@@ -1,4 +1,4 @@
-package com.example.learningcommunity.models
+package com.example.learningcommunity.data.remote
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

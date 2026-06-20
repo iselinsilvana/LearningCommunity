@@ -1,8 +1,9 @@
-package com.example.learningcommunity
+package com.example.learningcommunity.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
+import com.example.learningcommunity.data.CommunityMembersQueryHandler
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -10,10 +11,12 @@ import kotlinx.coroutines.launch
 class CommunityViewModel(
     private val communityMembersQueryHandler: CommunityMembersQueryHandler
 ) : ViewModel() {
-    val communityMembers = communityMembersQueryHandler.getCommunityMembers().cachedIn(viewModelScope)
+    val communityMembers = communityMembersQueryHandler.getCommunityMembers().cachedIn(
+        viewModelScope
+    )
     val connectionIds = communityMembersQueryHandler.getConnectionIds().stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(),
+        started = SharingStarted.Companion.WhileSubscribed(),
         initialValue = emptySet()
     )
 

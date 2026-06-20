@@ -4,7 +4,8 @@ import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import arrow.core.Either
-import com.example.learningcommunity.models.CommunityMember
+import com.example.learningcommunity.data.remote.CommunityService
+import com.example.learningcommunity.data.remote.CommunityMember
 
 class CommunityMembersPagingSource(
     val communityService: CommunityService
