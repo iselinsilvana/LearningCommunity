@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.example.learningcommunity.fixtures.TestData
+import com.example.learningcommunity.fixtures.DummyData
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -21,7 +21,7 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.tobi,
+                    communityMember = DummyData.tobi,
                     connections = emptySet(),
                     setConnectionStatus = { _, _ -> }
                 )
@@ -36,7 +36,7 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.memberWithNoConnections,
+                    communityMember = DummyData.memberWithNoConnections,
                     connections = emptySet(),
                     setConnectionStatus = { _, _ -> }
                 )
@@ -51,7 +51,7 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.memberWithConnections,
+                    communityMember = DummyData.memberWithConnections,
                     connections = emptySet(),
                     setConnectionStatus = { _, _ -> }
                 )
@@ -66,7 +66,7 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.tobi,
+                    communityMember = DummyData.tobi,
                     connections = emptySet(),
                     setConnectionStatus = { _, _ -> }
                 )
@@ -83,8 +83,8 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.tobi,
-                    connections = setOf(TestData.tobi.id),
+                    communityMember = DummyData.tobi,
+                    connections = setOf(DummyData.tobi.id),
                     setConnectionStatus = { _, _ -> }
                 )
             }
@@ -103,7 +103,7 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.tobi,
+                    communityMember = DummyData.tobi,
                     connections = emptySet(),
                     setConnectionStatus = { userId, isConnected ->
                         capturedUserId = userId
@@ -117,7 +117,7 @@ class CommunityMemberUiTest {
             .onNodeWithContentDescription("Thumbs up outline")
             .performClick()
 
-        assertEquals(TestData.tobi.id, capturedUserId)
+        assertEquals(DummyData.tobi.id, capturedUserId)
         assertEquals(true, capturedStatus)
     }
 
@@ -128,8 +128,8 @@ class CommunityMemberUiTest {
         composeTestRule.setContent {
             LearningCommunityTheme {
                 CommunityMember(
-                    communityMember = TestData.tobi,
-                    connections = setOf(TestData.tobi.id),
+                    communityMember = DummyData.tobi,
+                    connections = setOf(DummyData.tobi.id),
                     setConnectionStatus = { _, isConnected ->
                         capturedStatus = isConnected
                     }

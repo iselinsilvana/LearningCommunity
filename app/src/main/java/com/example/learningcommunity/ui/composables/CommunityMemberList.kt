@@ -3,14 +3,22 @@ package com.example.learningcommunity.ui.composables
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import com.example.learningcommunity.fixtures.DummyData
 import com.example.learningcommunity.models.CommunityMemberUiModel
+import com.example.learningcommunity.ui.theme.LearningCommunityTheme
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
 fun CommunityMemberList(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     communityMembers: LazyPagingItems<CommunityMemberUiModel>,
     connections: Set<Int>,
     setConnection: (userId: Int, isConnected: Boolean) -> Unit
@@ -32,5 +40,27 @@ fun CommunityMemberList(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CommunityMemberListPreview() {
+    val pagingData = PagingData.from(DummyData.sampleMembers)
+    val fakeDataFlow = MutableStateFlow(pagingData)
+    val fakeConnections = remember { mutableStateOf(DummyData.sampleConnectionIds) }
+
+    LearningCommunityTheme {
+        CommunityMemberList(
+            communityMembers = fakeDataFlow.collectAsLazyPagingItems(),
+            connections = fakeConnections.value,
+            setConnection = {memberId, newStatus ->
+                if (newStatus) {
+                    fakeConnections.value += setOf(memberId)
+                } else {
+                    fakeConnections.value -= setOf(memberId)
+                }
+            }
+        )
     }
 }
