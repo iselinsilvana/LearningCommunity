@@ -3,6 +3,7 @@ package com.example.learningcommunity.ui.theme
 import androidx.room.Room
 import com.example.learningcommunity.CommunityMemberMediator
 import com.example.learningcommunity.CommunityMembersQueryHandler
+import com.example.learningcommunity.CommunityMembersQueryHandlerImpl
 import com.example.learningcommunity.CommunityService
 import com.example.learningcommunity.CommunityViewModel
 import com.example.learningcommunity.models.CommunityMemberDAO
@@ -77,12 +78,13 @@ val communityModule = module {
     } bind RemoteKeyDAO::class
 
     single {
-        CommunityMembersQueryHandler(
+        CommunityMembersQueryHandlerImpl(
             communityMemberDao = get(),
             connectionIdDao = get(),
             communityMemberMediator = get()
         )
-    }
+    } bind CommunityMembersQueryHandler::class
+
     single {
         CommunityMemberMediator(
             database = get(),

@@ -5,7 +5,6 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import androidx.room.Transaction
 import com.example.learningcommunity.models.CommunityMemberDAO
 import com.example.learningcommunity.models.CommunityMemberResult
 import com.example.learningcommunity.models.ConnectionIdDAO
@@ -14,13 +13,19 @@ import com.example.learningcommunity.models.toCommunityMemberResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class CommunityMembersQueryHandler(
+interface CommunityMembersQueryHandler {
+    fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>>
+    fun getConnectionIds(): Flow<Set<Int>>
+    suspend fun setConnection(userId: Int, newConnectionStatus: Boolean)
+}
+
+class CommunityMembersQueryHandlerImpl(
     private val communityMemberDao: CommunityMemberDAO,
     private val connectionIdDao: ConnectionIdDAO,
     private val communityMemberMediator: CommunityMemberMediator
-) {
+) : CommunityMembersQueryHandler {
     @OptIn(ExperimentalPagingApi::class)
-    fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>> = Pager(
+    override fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>> = Pager(
         config = PagingConfig(
             pageSize = 20,
             enablePlaceholders = false
@@ -31,12 +36,11 @@ class CommunityMembersQueryHandler(
         }
     ).flow.map { pagingData -> pagingData.map { it.toCommunityMemberResult() } }
 
-    fun getConnectionIds(): Flow<Set<Int>> = connectionIdDao.getConnectionIds().map {
+    override fun getConnectionIds(): Flow<Set<Int>> = connectionIdDao.getConnectionIds().map {
         it.toSet()
     }
 
-    @Transaction
-    suspend fun setConnection(userId: Int, newConnectionStatus: Boolean) {
+    override suspend fun setConnection(userId: Int, newConnectionStatus: Boolean) {
         if (newConnectionStatus) {
             connectionIdDao.insert(ConnectionIdEntity(userId))
         } else {
