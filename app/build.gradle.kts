@@ -7,13 +7,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.learningcommunity"
+    namespace = "com.iselinsilvana.learningcommunity"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.learningcommunity"
+        applicationId = "com.iselinsilvana.learningcommunity"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
