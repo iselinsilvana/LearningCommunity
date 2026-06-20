@@ -7,10 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -20,8 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
-import com.example.learningcommunity.ui.composables.CommunityMember
+import com.example.learningcommunity.ui.composables.CommunityMemberList
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -35,10 +31,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LearningCommunityTheme {
-                val communityMemberFlow =
+                val communityMembers =
                     viewModel.communityMembers.collectAsLazyPagingItems()
-                val connectionIdsFlow by
+                val connectionIds by
                     viewModel.connectionIds.collectAsState()
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
@@ -48,23 +45,14 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) { innerPadding ->
-                    LazyColumn(
+                    CommunityMemberList(
                         modifier = Modifier
                             .padding(innerPadding)
                             .consumeWindowInsets(innerPadding),
-                        state = rememberLazyListState()
-                    ) {
-                        items(
-                            count = communityMemberFlow.itemCount,
-                            key = communityMemberFlow.itemKey { it.id }
-                        ) { index ->
-                            val communityMember = communityMemberFlow[index]
-                            if (communityMember != null) {
-                                CommunityMember(communityMember = communityMember, connections = connectionIdsFlow, setConnectionStatus = viewModel::setConnection)
-                                HorizontalDivider()
-                            }
-                        }
-                    }
+                        communityMembers = communityMembers,
+                        connections = connectionIds,
+                        setConnection = viewModel::setConnection
+                    )
                 }
             }
         }
