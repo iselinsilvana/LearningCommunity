@@ -4,11 +4,11 @@ import androidx.room.Room
 import com.example.learningcommunity.data.CommunityMemberMediator
 import com.example.learningcommunity.data.CommunityMembersQueryHandler
 import com.example.learningcommunity.data.CommunityMembersQueryHandlerImpl
+import com.example.learningcommunity.data.local.LearningCommunityDatabase
 import com.example.learningcommunity.data.remote.CommunityService
 import com.example.learningcommunity.ui.CommunityViewModel
 import com.example.learningcommunity.data.local.daos.CommunityMemberDAO
 import com.example.learningcommunity.data.local.daos.ConnectionIdDAO
-import com.example.learningcommunity.models.LearningCommunityDatabase
 import com.example.learningcommunity.data.local.daos.RemoteKeyDAO
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
@@ -59,7 +59,7 @@ val communityModule = module {
     single { provideRetrofit(get()) }
     single { provideCommunityService(get()) }
 
-    single {
+    single<LearningCommunityDatabase> {
         Room.databaseBuilder(
             androidContext(),
             LearningCommunityDatabase::class.java,
