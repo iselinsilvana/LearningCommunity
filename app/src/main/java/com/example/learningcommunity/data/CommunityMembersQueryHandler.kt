@@ -5,16 +5,16 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import com.example.learningcommunity.data.local.CommunityMemberDAO
-import com.example.learningcommunity.models.CommunityMemberResult
-import com.example.learningcommunity.data.local.ConnectionIdDAO
-import com.example.learningcommunity.data.local.ConnectionIdEntity
+import com.example.learningcommunity.data.local.daos.CommunityMemberDAO
+import com.example.learningcommunity.models.CommunityMemberUiModel
+import com.example.learningcommunity.data.local.daos.ConnectionIdDAO
+import com.example.learningcommunity.data.local.entities.ConnectionIdEntity
 import com.example.learningcommunity.models.toCommunityMemberResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 interface CommunityMembersQueryHandler {
-    fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>>
+    fun getCommunityMembers(): Flow<PagingData<CommunityMemberUiModel>>
     fun getConnectionIds(): Flow<Set<Int>>
     suspend fun setConnection(userId: Int, newConnectionStatus: Boolean)
 }
@@ -25,7 +25,7 @@ class CommunityMembersQueryHandlerImpl(
     private val communityMemberMediator: CommunityMemberMediator
 ) : CommunityMembersQueryHandler {
     @OptIn(ExperimentalPagingApi::class)
-    override fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>> = Pager(
+    override fun getCommunityMembers(): Flow<PagingData<CommunityMemberUiModel>> = Pager(
         config = PagingConfig(
             pageSize = 20,
             enablePlaceholders = false

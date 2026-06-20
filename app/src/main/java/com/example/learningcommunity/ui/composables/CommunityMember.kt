@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bumptech.glide.request.RequestOptions
 import com.example.learningcommunity.R
-import com.example.learningcommunity.models.CommunityMemberResult
+import com.example.learningcommunity.models.CommunityMemberUiModel
 import com.example.learningcommunity.ui.theme.Dimensions
 import com.example.learningcommunity.ui.theme.LearningCommunityTheme
 import com.skydoves.landscapist.glide.GlideImage
@@ -48,7 +48,7 @@ import com.skydoves.landscapist.glide.GlideImage
 @Composable
 internal fun CommunityMember(
     modifier: Modifier = Modifier,
-    communityMember: CommunityMemberResult,
+    communityMember: CommunityMemberUiModel,
     connections: Set<Int>,
     setConnectionStatus: (userId: Int, isConnected: Boolean) -> Unit
 ) {
@@ -214,7 +214,7 @@ private fun ThumbsUp(
 fun CommunityMemberPreview() {
     val isSavedConnection = remember { mutableStateOf(false) }
     val userId = 0
-    val communityMember = CommunityMemberResult(
+    val communityMember = CommunityMemberUiModel(
         id = userId,
         firstName = "Iselin",
         pictureUrl = null,

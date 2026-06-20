@@ -1,8 +1,8 @@
 package com.example.learningcommunity.models
 
-import com.example.learningcommunity.data.local.CommunityMemberEntity
+import com.example.learningcommunity.data.local.entities.CommunityMemberEntity
 
-class CommunityMemberResult(
+class CommunityMemberUiModel(
     val id: Int,
     val firstName: String,
     val pictureUrl: String?,
@@ -11,8 +11,8 @@ class CommunityMemberResult(
     val connections: Int,
 )
 
-internal fun CommunityMemberEntity.toCommunityMemberResult(): CommunityMemberResult =
-    CommunityMemberResult(
+internal fun CommunityMemberEntity.toCommunityMemberResult(): CommunityMemberUiModel =
+    CommunityMemberUiModel(
         id = this.id,
         firstName = this.firstName ?: "Nemo",
         pictureUrl = this.pictureUrl,

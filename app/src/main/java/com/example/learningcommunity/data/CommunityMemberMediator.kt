@@ -7,12 +7,12 @@ import androidx.paging.RemoteMediator
 import androidx.room.withTransaction
 import arrow.core.Either
 import com.example.learningcommunity.data.remote.CommunityService
-import com.example.learningcommunity.data.local.CommunityMemberDAO
-import com.example.learningcommunity.data.local.CommunityMemberEntity
+import com.example.learningcommunity.data.local.daos.CommunityMemberDAO
+import com.example.learningcommunity.data.local.entities.CommunityMemberEntity
 import com.example.learningcommunity.data.local.LearningCommunityDatabase
-import com.example.learningcommunity.data.local.RemoteKeyDAO
-import com.example.learningcommunity.data.local.RemoteKeyEntity
-import com.example.learningcommunity.data.local.toEntity
+import com.example.learningcommunity.data.local.daos.RemoteKeyDAO
+import com.example.learningcommunity.data.local.entities.RemoteKeyEntity
+import com.example.learningcommunity.data.local.entities.toEntity
 import retrofit2.HttpException
 import java.io.IOException
 

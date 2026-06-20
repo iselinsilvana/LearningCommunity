@@ -6,12 +6,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
-import com.example.learningcommunity.models.CommunityMemberResult
+import com.example.learningcommunity.models.CommunityMemberUiModel
 
 @Composable
 fun CommunityMemberList(
     modifier: Modifier,
-    communityMembers: LazyPagingItems<CommunityMemberResult>,
+    communityMembers: LazyPagingItems<CommunityMemberUiModel>,
     connections: Set<Int>,
     setConnection: (userId: Int, isConnected: Boolean) -> Unit
 ) {

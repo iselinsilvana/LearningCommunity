@@ -1,18 +1,12 @@
-package com.example.learningcommunity.data.local
+package com.example.learningcommunity.data.local.daos
 
 import androidx.room.Dao
 import androidx.room.Delete
-import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import androidx.room.PrimaryKey
 import androidx.room.Query
+import com.example.learningcommunity.data.local.entities.ConnectionIdEntity
 import kotlinx.coroutines.flow.Flow
-
-@Entity(tableName = "connection_ids")
-data class ConnectionIdEntity(
-    @PrimaryKey val id: Int
-)
 
 @Dao
 interface ConnectionIdDAO {
@@ -22,7 +16,7 @@ interface ConnectionIdDAO {
     @Query("SELECT id FROM connection_ids")
     fun getConnectionIds(): Flow<List<Int>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
     suspend fun insert(connectionIdEntity: ConnectionIdEntity)
 
     @Delete

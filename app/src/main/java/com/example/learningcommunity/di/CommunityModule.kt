@@ -6,10 +6,10 @@ import com.example.learningcommunity.data.CommunityMembersQueryHandler
 import com.example.learningcommunity.data.CommunityMembersQueryHandlerImpl
 import com.example.learningcommunity.data.remote.CommunityService
 import com.example.learningcommunity.ui.CommunityViewModel
-import com.example.learningcommunity.data.local.CommunityMemberDAO
-import com.example.learningcommunity.data.local.ConnectionIdDAO
+import com.example.learningcommunity.data.local.daos.CommunityMemberDAO
+import com.example.learningcommunity.data.local.daos.ConnectionIdDAO
 import com.example.learningcommunity.models.LearningCommunityDatabase
-import com.example.learningcommunity.data.local.RemoteKeyDAO
+import com.example.learningcommunity.data.local.daos.RemoteKeyDAO
 import com.skydoves.retrofit.adapters.arrow.EitherCallAdapterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
