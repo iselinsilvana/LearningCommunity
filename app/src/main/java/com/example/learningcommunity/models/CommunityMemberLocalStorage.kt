@@ -1,6 +1,5 @@
 package com.example.learningcommunity.models
 
-import android.content.Context
 import androidx.paging.PagingSource
 import androidx.room.ColumnInfo
 import androidx.room.Dao
@@ -11,7 +10,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
-import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
@@ -63,13 +61,13 @@ interface CommunityMemberDAO {
     fun getMembers(): PagingSource<Int, CommunityMemberEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAll(communityMemberEntities: List<CommunityMemberEntity>)
+    suspend fun insertAll(communityMemberEntities: List<CommunityMemberEntity>)
 
     @Delete
-    fun delete(communityMemberEntity: CommunityMemberEntity)
+    suspend fun delete(communityMemberEntity: CommunityMemberEntity)
 
     @Query("DELETE FROM community_members")
-    fun clearAll()
+    suspend fun clearAll()
 }
 
 @Database(entities = [CommunityMemberEntity::class, ConnectionIdEntity::class, RemoteKeyEntity::class], version = 2)
@@ -78,14 +76,4 @@ abstract class LearningCommunityDatabase() : RoomDatabase() {
     abstract fun communityMemberDao(): CommunityMemberDAO
     abstract fun connectionIdDao(): ConnectionIdDAO
     abstract fun remoteKeyDao(): RemoteKeyDAO
-
-    companion object {
-        fun createDatabase(applicationContext: Context): LearningCommunityDatabase {
-            return Room.databaseBuilder(
-                applicationContext,
-                LearningCommunityDatabase::class.java,
-                "learning_community"
-            ).build()
-        }
-    }
 }

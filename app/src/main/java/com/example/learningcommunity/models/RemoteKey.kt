@@ -13,12 +13,12 @@ data class RemoteKeyEntity(@PrimaryKey val memberId: Int, val nextKey: Int?)
 @Dao
 interface RemoteKeyDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAll(ids: List<RemoteKeyEntity>)
+    suspend fun insertAll(ids: List<RemoteKeyEntity>)
 
     // replace all entries with this key to have nextkey = null
     @Query("UPDATE remote_keys SET nextKey = NULL WHERE nextKey = :outdatedKey")
-    fun setNextKeyToNull(outdatedKey: Int)
+    suspend fun setNextKeyToNull(outdatedKey: Int)
 
     @Query("SELECT * FROM remote_keys WHERE memberId = :id")
-    fun remoteKeyByMemberId(id: Int): RemoteKeyEntity
+    suspend fun remoteKeyByMemberId(id: Int): RemoteKeyEntity
 }

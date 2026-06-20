@@ -1,0 +1,46 @@
+package com.example.learningcommunity
+
+import androidx.paging.ExperimentalPagingApi
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.map
+import androidx.room.Transaction
+import com.example.learningcommunity.models.CommunityMemberDAO
+import com.example.learningcommunity.models.CommunityMemberResult
+import com.example.learningcommunity.models.ConnectionIdDAO
+import com.example.learningcommunity.models.ConnectionIdEntity
+import com.example.learningcommunity.models.toCommunityMemberResult
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+class CommunityMembersQueryHandler(
+    private val communityMemberDao: CommunityMemberDAO,
+    private val connectionIdDao: ConnectionIdDAO,
+    private val communityMemberMediator: CommunityMemberMediator
+) {
+    @OptIn(ExperimentalPagingApi::class)
+    fun getCommunityMembers(): Flow<PagingData<CommunityMemberResult>> = Pager(
+        config = PagingConfig(
+            pageSize = 20,
+            enablePlaceholders = false
+        ),
+        remoteMediator = communityMemberMediator,
+        pagingSourceFactory = {
+            communityMemberDao.getMembers()
+        }
+    ).flow.map { pagingData -> pagingData.map { it.toCommunityMemberResult() } }
+
+    fun getConnectionIds(): Flow<Set<Int>> = connectionIdDao.getConnectionIds().map {
+        it.toSet()
+    }
+
+    @Transaction
+    suspend fun setConnection(userId: Int, newConnectionStatus: Boolean) {
+        if (newConnectionStatus) {
+            connectionIdDao.insert(ConnectionIdEntity(userId))
+        } else {
+            connectionIdDao.delete(ConnectionIdEntity(userId))
+        }
+    }
+}

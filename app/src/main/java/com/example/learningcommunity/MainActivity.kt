@@ -36,9 +36,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             LearningCommunityTheme {
                 val communityMemberFlow =
-                    viewModel.communityMembersPagingFlow.collectAsLazyPagingItems()
+                    viewModel.communityMembers.collectAsLazyPagingItems()
                 val connectionIdsFlow by
-                    viewModel.connectionIdsFlow.collectAsState()
+                    viewModel.connectionIds.collectAsState()
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {

@@ -1,5 +1,8 @@
 package com.example.learningcommunity.ui.theme
 
+import androidx.room.Room
+import com.example.learningcommunity.CommunityMemberMediator
+import com.example.learningcommunity.CommunityMembersQueryHandler
 import com.example.learningcommunity.CommunityService
 import com.example.learningcommunity.CommunityViewModel
 import com.example.learningcommunity.models.CommunityMemberDAO
@@ -11,6 +14,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -18,7 +22,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 
-fun provideLogging() : HttpLoggingInterceptor {
+fun provideLogging(): HttpLoggingInterceptor {
     return HttpLoggingInterceptor().apply { setLevel(HttpLoggingInterceptor.Level.BASIC) }
 }
 
@@ -45,13 +49,22 @@ fun provideRetrofit(
 
 fun provideCommunityService(retrofit: Retrofit): CommunityService =
     retrofit.create(CommunityService::class.java)
+
 val communityModule = module {
-    viewModel { CommunityViewModel( communityService = get(), communityDatabase = get()) }
+    viewModel { CommunityViewModel(communityMembersQueryHandler = get()) }
 
     single { provideLogging() }
     single { provideHttpClient(get()) }
     single { provideRetrofit(get()) }
     single { provideCommunityService(get()) }
+
+    single {
+        Room.databaseBuilder(
+            androidContext(),
+            LearningCommunityDatabase::class.java,
+            "learning_community"
+        ).build()
+    }
 
     factory {
         get<LearningCommunityDatabase>().communityMemberDao()
@@ -64,6 +77,18 @@ val communityModule = module {
     } bind RemoteKeyDAO::class
 
     single {
-        LearningCommunityDatabase.createDatabase(get())
-    } bind LearningCommunityDatabase::class
+        CommunityMembersQueryHandler(
+            communityMemberDao = get(),
+            connectionIdDao = get(),
+            communityMemberMediator = get()
+        )
+    }
+    single {
+        CommunityMemberMediator(
+            database = get(),
+            networkService = get(),
+            communityMemberDao = get(),
+            remoteKeyDao = get()
+        )
+    }
 }

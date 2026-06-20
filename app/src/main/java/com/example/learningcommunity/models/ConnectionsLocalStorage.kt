@@ -23,10 +23,10 @@ interface ConnectionIdDAO {
     fun getConnectionIds(): Flow<List<Int>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insert(connectionIdEntity: ConnectionIdEntity)
+    suspend fun insert(connectionIdEntity: ConnectionIdEntity)
 
     @Delete
-    fun delete(connectionIdEntity: ConnectionIdEntity)
+    suspend fun delete(connectionIdEntity: ConnectionIdEntity)
 
     @Query("DELETE FROM connection_ids")
     fun clearAll()
